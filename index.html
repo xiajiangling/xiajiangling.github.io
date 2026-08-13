@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SleepSheep · 个人主页</title>
+<style>
+  :root{
+    --bg:#0d1117;
+    --bg-elev:#161b22;
+    --bg-elev2:#1c2128;
+    --border:#30363d;
+    --border-soft:#21262d;
+    --text:#e6edf3;
+    --text-soft:#c9d1d9;
+    --muted:#8b949e;
+    --muted2:#6e7681;
+    --accent:#58a6ff;
+    --green:#3fb950;
+    --l0:#161b22;
+    --l1:#0e4429;
+    --l2:#006d32;
+    --l3:#26a641;
+    --l4:#39d353;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:radial-gradient(1200px 600px at 80% -10%, #1b2330 0%, var(--bg) 55%) fixed;
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding:0 18px;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:54px 0 80px;}
+
+  /* ---------- Hero ---------- */
+  .hero{display:flex;gap:26px;align-items:center;}
+  .avatar{
+    width:128px;height:128px;border-radius:50%;
+    border:1px solid var(--border);
+    object-fit:cover;flex:0 0 auto;
+    box-shadow:0 8px 30px rgba(0,0,0,.45);
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+    background:var(--bg-elev);
+  }
+  .avatar:hover{transform:rotate(-4deg) scale(1.04);box-shadow:0 12px 40px rgba(88,166,255,.25);}
+  .hero-info{flex:1;min-width:0;text-align:center;}
+  .name-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;}
+  h1{font-size:30px;font-weight:700;letter-spacing:.3px;}
+  .handle{color:var(--muted);font-size:18px;font-weight:400;}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12.5px;color:var(--green);
+    background:rgba(63,185,80,.12);
+    border:1px solid rgba(63,185,80,.35);
+    padding:3px 10px;border-radius:999px;font-weight:600;
+  }
+  .tagline{margin-top:10px;font-size:16px;color:var(--text);min-height:30px;}
+  .tagline .caret{display:inline-block;width:8px;height:18px;background:var(--accent);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(2) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .socials{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;}
+  .socials a{
+    display:inline-flex;align-items:center;gap:6px;
+    text-decoration:none;color:var(--muted);
+    border:1px solid var(--border);background:var(--bg-elev);
+    padding:6px 12px;border-radius:9px;font-size:13.5px;
+    transition:.2s;
+  }
+  .socials a:hover{color:var(--text);border-color:var(--accent);transform:translateY(-2px);}
+
+  /* ---------- Sections ---------- */
+  section{margin-top:46px;}
+  .sec-head{display:flex;align-items:center;gap:9px;margin-bottom:18px;}
+  .sec-head h2{font-size:19px;font-weight:700;}
+  .sec-head .emo{font-size:18px;}
+  .sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent);}
+
+  .about{
+    background:var(--bg-elev);border:1px solid var(--border-soft);
+    border-radius:var(--radius);padding:20px 22px;color:var(--text-soft);font-size:15px;
+  }
+  .about b{color:var(--text);font-weight:600;}
+  .edu{display:flex;flex-direction:column;gap:14px;}
+  .edu-item{background:var(--bg-elev);border:1px solid var(--border-soft);border-radius:var(--radius);padding:14px 18px;}
+  .edu-main{font-size:15px;color:var(--text);}
+  .edu-sub{font-size:13px;color:var(--muted2);margin-top:3px;}
+  .muted{color:var(--muted2);font-weight:400;font-size:13px;}
+  .pub{background:var(--bg-elev);border:1px solid var(--border-soft);border-radius:var(--radius);padding:16px 18px;}
+  .pub-title{color:var(--accent);font-size:15px;font-weight:600;text-decoration:none;line-height:1.45;display:block;transition:.2s;}
+  .pub-title:hover{text-decoration:underline;color:#79c0ff;}
+  .pub-meta{font-size:12.5px;color:var(--muted);margin-top:7px;}
+  .pub-abs{font-size:13.5px;color:var(--text-soft);margin-top:10px;line-height:1.65;}
+  .complist{list-style:disc;margin:4px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:9px;color:var(--text-soft);font-size:14.5px;}
+  .complist li{line-height:1.6;}
+  .complist li b{color:var(--text);font-weight:600;}
+  .complist .sub{display:block;color:var(--muted);font-size:13px;margin-top:2px;}
+  .wave{display:inline-block;transform-origin:70% 70%;animation:wave 3s ease-in-out infinite;}
+  @keyframes wave{
+    0%,58%{transform:rotate(0);}
+    63%{transform:rotate(16deg);}
+    68%{transform:rotate(-10deg);}
+    73%{transform:rotate(14deg);}
+    78%{transform:rotate(-6deg);}
+    83%{transform:rotate(10deg);}
+    88%,100%{transform:rotate(0);}
+  }
+
+  .chips{display:flex;flex-wrap:wrap;gap:10px;}
+  .chip{
+    font-size:13.5px;padding:7px 14px;border-radius:999px;
+    background:var(--bg-elev);border:1px solid var(--border);
+    color:var(--text);transition:.2s;
+  }
+  .chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+
+  /* ---------- Pinned ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .card{
+    background:var(--bg-elev);border:1px solid var(--border-soft);
+    border-radius:var(--radius);padding:18px 18px 16px;
+    display:flex;flex-direction:column;gap:9px;position:relative;
+    transition:.22s;overflow:hidden;
+  }
+  .card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.35);}
+  .card-top{display:flex;align-items:center;gap:9px;}
+  .repo-ico{color:var(--accent);flex:0 0 auto;}
+  .card h3{font-size:15.5px;font-weight:700;}
+  .card h3 a{color:var(--accent);text-decoration:none;}
+  .card h3 a:hover{text-decoration:underline;}
+  .card p{font-size:13.5px;color:var(--muted);flex:1;}
+  .card-meta{display:flex;align-items:center;gap:16px;font-size:12.5px;color:var(--muted2);}
+  .lang-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;}
+  .quip{
+    font-size:12.5px;color:var(--accent);font-style:italic;
+    border-left:2px solid var(--accent);padding-left:9px;margin-top:2px;
+    opacity:0;max-height:0;transition:.25s;overflow:hidden;
+  }
+  .card:hover .quip{opacity:.95;max-height:60px;}
+
+  /* ---------- Heatmap ---------- */
+  .heat-wrap{
+    background:var(--bg-elev);border:1px solid var(--border-soft);
+    border-radius:var(--radius);padding:20px;overflow-x:auto;
+  }
+  .heat-scroll{display:inline-block;min-width:100%;}
+  #heatmap{
+    display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,13px);
+    grid-auto-columns:13px;gap:3px;
+  }
+  .cell{width:13px;height:13px;border-radius:3px;background:var(--l0);}
+  .heat-legend{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin-top:12px;font-size:12px;color:var(--muted2);}
+  .heat-legend .cell{display:inline-block;}
+  .heat-note{margin-top:12px;font-size:13px;color:var(--muted2);}
+  .heat-note b{color:var(--muted);}
+
+  /* ---------- Skills ---------- */
+  .skills{display:flex;flex-wrap:wrap;gap:10px;}
+  .sk-group{margin-top:14px;}
+  .sk-group:first-of-type{margin-top:0;}
+  .sk-label{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.4px;margin-bottom:8px;}
+
+  /* ---------- Footer ---------- */
+  footer{margin-top:54px;padding-top:22px;border-top:1px solid var(--border-soft);text-align:center;color:var(--muted2);font-size:13px;}
+  footer .wink{color:var(--muted);}
+  a.mail{color:var(--accent);text-decoration:none;}
+
+  @media (max-width:640px){
+    .hero{flex-direction:column;align-items:center;text-align:center;}
+    .socials{justify-content:center;}
+    .grid{grid-template-columns:1fr;}
+    h1{font-size:25px;}
+  }
+
+  /* ---------- 明亮主题 ---------- */
+  :root[data-theme="light"]{
+    --bg:#ffffff;
+    --bg-elev:#f6f8fa;
+    --bg-elev2:#eaeef2;
+    --border:#d0d7de;
+    --border-soft:#e1e4e8;
+    --text:#1f2328;
+    --text-soft:#444c56;
+    --muted:#656d76;
+    --muted2:#8c959f;
+    --accent:#0969da;
+    --green:#1a7f37;
+    --l0:#ebedf0;
+    --l1:#9be9a8;
+    --l2:#40c463;
+    --l3:#30a14e;
+    --l4:#216e39;
+  }
+  :root[data-theme="light"] body{
+    background:radial-gradient(1200px 600px at 80% -10%, #eef2f7 0%, #ffffff 55%) fixed;
+  }
+
+  /* ---------- 主题切换按钮 ---------- */
+  .theme-btn{
+    position:fixed;top:16px;right:16px;z-index:60;
+    width:40px;height:40px;border-radius:50%;
+    border:1px solid var(--border);background:var(--bg-elev);
+    color:var(--text);font-size:18px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:.2s;box-shadow:0 4px 14px rgba(0,0,0,.18);
+  }
+  .theme-btn:hover{transform:translateY(-2px);border-color:var(--accent);}
+
+  /* ---------- 实时状态 / 问候 ---------- */
+  .status{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--muted);}
+  .status .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,185,80,.5);}70%{box-shadow:0 0 0 7px rgba(63,185,80,0);}100%{box-shadow:0 0 0 0 rgba(63,185,80,0);}}
+
+  /* ---------- 滚动渐入 ---------- */
+  body.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1);}
+  body.js .reveal.in{opacity:1;transform:none;}
+
+  /* ---------- 技能标签可点击聚焦 ---------- */
+  .skills .chip{cursor:pointer;}
+  .skills .chip.on{background:rgba(88,166,255,.15);border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px rgba(88,166,255,.12);}
+
+  /* ---------- 鼠标粒子拖尾 ---------- */
+  #trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55;}
+
+  @media (prefers-reduced-motion: reduce){
+    body.js .reveal{opacity:1;transform:none;transition:none;}
+    .status .dot{animation:none;}
+    .wave{animation:none;}
+  }
+</style>
+</head>
+<body>
+<canvas id="trail"></canvas>
+<button id="themeBtn" class="theme-btn" title="切换明 / 暗主题" aria-label="切换主题">🌙</button>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-info">
+      <div class="name-row">
+        <h1><span class="wave">👋</span> Hi，我是 SleepSheep，一个00后，正在不断学习和钻研这个世界</h1>
+      </div>
+      <div class="tagline"><span id="typed"></span><span class="caret"></span></div>
+      <div class="socials">
+        <a href="https://github.com/xiajiangling" target="_blank" rel="noopener">🐙 GitHub</a>
+        <a href="https://space.bilibili.com/3493086315416359" target="_blank" rel="noopener">📺 Bilibili</a>
+      </div>
+      <div class="status"><span class="dot"></span><span id="statusText"></span></div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section>
+    <div class="sec-head"><span class="emo">👩‍💻</span><h2>About</h2><span class="rule"></span></div>
+    <div class="about">
+      我是 <b>SleepSheep</b>，985硕士在读，研究方向多模态内容理解→大模型应用算法。折腾过 Agent 后训练（SFT/PPO/DPO/GRPO/GSPO）、NL2SQL和RAG 检索链路，也跟多模态融合较过劲；曾经独立把模型从数据合成、微调、评测，一路推到部署上线。
+      <div class="chips" style="margin-top:14px;">
+        <span class="chip">🌙 国家一级熬夜选手</span>
+        <span class="chip">🏄 arXiv 首席冲浪官</span>
+        <span class="chip">📺 B站自聘野生讲师</span>
+      </div>
+      <p style="margin-top:14px;">这就是我——</p>
+      <p style="margin-top:8px;">一个不满意晦涩难懂的编译原理教材，就自己硬啃自学、自制视频上传B站，希望能够帮助后来者之人；</p>
+      <p style="margin-top:6px;">一个不满足于只把模型跑通 demo，就非要把它从训练较真到上线、往更前沿的 Agent 方向趟之人；</p>
+      <p style="margin-top:6px;">一个既能独立干活，也能拉起队伍在实战里共同成长之人。</p>
+      <p style="margin-top:14px;">很高兴与你的人生产生交集~</p>
+    </div>
+  </section>
+
+  <!-- FOCUS -->
+  <section>
+    <div class="sec-head"><span class="emo">🎯</span><h2>Into</h2><span class="rule"></span></div>
+    <div class="chips">
+      <span class="chip">大模型应用落地</span>
+      <span class="chip">多模态大模型</span>
+      <span class="chip">Agent 智能体</span>
+      <span class="chip">检索增强生成</span>
+      <span class="chip">模型训练与微调</span>
+      <span class="chip">推理加速与部署</span>
+    </div>
+  </section>
+
+  <!-- ACADEMIC -->
+  <section>
+    <div class="sec-head"><span class="emo">🏆</span><h2>Research</h2><span class="rule"></span></div>
+    <div class="pub">
+      <a class="pub-title" href="https://www.sciopen.com/article/10.26599/BDMA.2026.9020009" target="_blank" rel="noopener">GloLoc: Contrastive Learning Enhanced Global-Local Fusion for Multimodal Aspect-Based Sentiment Analysis ↗</a>
+      <div class="pub-meta">Big Data Mining and Analytics（中科院一区 Top，IF 6.1） · 第二作者 · 2026</div>
+      <div class="pub-abs">针对多模态方面级情感分析（MABSA），提出全局-局部多模态融合架构：全局特征提取器用 BLIP/VILA 捕捉图像语义与美学线索，局部对齐模块用场景图实现方面与视觉区域的细粒度跨模态对齐；并引入监督+自监督双对比学习（SentiAug 增强），在两项基准上达到 SOTA。</div>
+    </div>
+  </section>
+
+  <!-- COMPETITION -->
+  <section>
+    <div class="sec-head"><span class="emo">🥇</span><h2>Wins</h2><span class="rule"></span></div>
+    <ul class="complist">
+      <li><b>ACM-ICPC 江西省大学生程序设计竞赛</b> · 带队参赛，亚军（前 1%）</li>
+      <li><b>中国大学生程序设计竞赛（CCPC）</b> · 国家级铜奖</li>
+      <li><b>中国高校计算机大赛 · 团体程序设计天梯赛（CCCC）</b> · 二等奖</li>
+      <li><b>"华为杯"人工智能创新大赛</b> · 带队参赛，国家级三等奖<span class="sub">产出支持校园心理咨询功能的智能体系统</span></li>
+    </ul>
+  </section>
+
+  <!-- SHARE -->
+  <section>
+    <div class="sec-head"><span class="emo">📚</span><h2>Open Source</h2><span class="rule"></span></div>
+    <div class="about">
+      <b>《编译原理讲解合集》</b>：在期末复习时发现网上此类公开课很少，遂将自己对于编译原理的理解做成了一套五期的公开教程，希望帮助到至少一人，讲的不好欢迎指正~<br>
+      <span style="color:var(--muted);font-size:13.5px;">（目前累计 5.2 万 播放，点赞 / 投币 / 收藏 / 转发累计 4.2k+）</span>
+      <div style="margin-top:10px;"><a href="https://space.bilibili.com/3493086315416359" target="_blank" rel="noopener">▶ SleepSheep的编译原理讲解合集 ↗</a></div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section>
+    <div class="sec-head"><span class="emo">🛠️</span><h2>Toolbox</h2><span class="rule"></span></div>
+    <div class="sk-group">
+      <div class="sk-label">语言</div>
+      <div class="skills"><span class="chip">Python</span><span class="chip">C++</span><span class="chip">Java</span><span class="chip">SQL</span></div>
+    </div>
+    <div class="sk-group">
+      <div class="sk-label">训练 / 微调</div>
+      <div class="skills"><span class="chip">PyTorch</span><span class="chip">HuggingFace Transformers</span><span class="chip">PEFT</span><span class="chip">TRL</span><span class="chip">DeepSpeed ZeRO</span><span class="chip">Llama-Factory</span><span class="chip">veRL</span></div>
+    </div>
+    <div class="sk-group">
+      <div class="sk-label">推理与部署</div>
+      <div class="skills"><span class="chip">vLLM</span><span class="chip">MindIE</span></div>
+    </div>
+    <div class="sk-group">
+      <div class="sk-label">Agent 编排</div>
+      <div class="skills"><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">Dify</span><span class="chip">OpenAI SDK</span></div>
+    </div>
+    <div class="sk-group">
+      <div class="sk-label">RAG 与向量库</div>
+      <div class="skills"><span class="chip">Faiss</span><span class="chip">Milvus</span><span class="chip">Qdrant</span><span class="chip">Chroma</span><span class="chip">OpenSearch</span></div>
+    </div>
+    <div class="sk-group">
+      <div class="sk-label">评测与观测</div>
+      <div class="skills"><span class="chip">LangSmith</span><span class="chip">Langfuse</span></div>
+    </div>
+    <div class="sk-group">
+      <div class="sk-label">工程化</div>
+      <div class="skills"><span class="chip">Docker</span><span class="chip">Git</span><span class="chip">Linux</span></div>
+    </div>
+    <div class="sk-group">
+      <div class="sk-label">多模态</div>
+      <div class="skills"><span class="chip">CLIP</span><span class="chip">BLIP</span><span class="chip">VILA</span><span class="chip">Qwen-Omni</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wink">代码和人一样 —— 真诚比热闹重要。</div>
+    <div style="margin-top:8px;">© 2026 SleepSheep · 技术路上，欢迎来聊聊 🤝</div>
+  </footer>
+
+</div>
+
+<script>
+/* ---------- 终端式打字机 tagline ---------- */
+const lines = [
+  "最贵的不是 GPU，是想清楚要训什么的人。",
+  "训练模型的人，偶尔也被模型训练。",
+  "模型会遗忘，但愿意较真的人不会。",
+  "与其追新架构，不如先把数据洗干净。",
+  "正在努力把 Agent 从 demo 拽进生产环境。",
+  "能靠 RAG 解决的，就别急着微调。",
+  "调参调的是耐心，不是运气。",
+  "把模型从论文拽进产线，才是真本事。",
+  "评测过不了关的模型，参数再多也只是好看的摆设。"
+];
+let li=0, ci=0, cur="";
+const el=document.getElementById("typed");
+function tick(){
+  const full=lines[li];
+  if(ci<=full.length){ el.textContent=full.slice(0,ci); ci++; setTimeout(tick,ci<=full.length?55:1400); }
+  else { setTimeout(()=>{ li=(li+1)%lines.length; ci=0; tick(); }, 1600); }
+}
+tick();
+
+/* ---------- 精选项目数据 ---------- */
+const REPOS=[
+  {name:"RiskControl-Agent", url:"https://github.com/xiajiangling/RiskControl-Agent", desc:"基于 Qwen2.5 与 LangGraph 的风控客诉智能体（RAG + Agent）。", lang:"Python", color:"#3572A5", stars:2, quip:"客诉量太大，于是让 Agent 替我听骂。"},
+  {name:"hermes-agent", url:"https://github.com/xiajiangling/hermes-agent", desc:"个人 Agent 实验仓库（2026.08 新建）。", lang:"Python", color:"#3572A5", stars:0, quip:"以希腊信使之神命名，目前主要传递我的 bug。"},
+  {name:"AgentGuide", url:"https://github.com/xiajiangling/AgentGuide", desc:"Agent 学习与实践指南（2026.08 新建）。", lang:"HTML", color:"#e34c26", stars:0, quip:"自己的踩坑记录，防止第二次踩同一个坑。"},
+  {name:"yuanjiayu.github.io", url:"https://github.com/xiajiangling/yuanjiayu.github.io", desc:"基于 HTML / Markdown 的个人主页模板（本页的前身）。", lang:"HTML", color:"#e34c26", stars:0, quip:"这个页面的学术风前身，被我嫌弃了。"}
+];
+// 精选项目渲染暂未启用，待补充
+
+/* ---------- 贡献热力图 ---------- */
+const CONTRIB = [{"date":"2026-01-01","count":0,"level":0},{"date":"2026-01-02","count":0,"level":0},{"date":"2026-01-03","count":0,"level":0},{"date":"2026-01-04","count":0,"level":0},{"date":"2026-01-05","count":0,"level":0},{"date":"2026-01-06","count":2,"level":1},{"date":"2026-01-07","count":0,"level":0},{"date":"2026-01-08","count":0,"level":0},{"date":"2026-01-09","count":1,"level":1},{"date":"2026-01-10","count":0,"level":0},{"date":"2026-01-11","count":0,"level":0},{"date":"2026-01-12","count":0,"level":0},{"date":"2026-01-13","count":0,"level":0},{"date":"2026-01-14","count":0,"level":0},{"date":"2026-01-15","count":0,"level":0},{"date":"2026-01-16","count":0,"level":0},{"date":"2026-01-17","count":0,"level":0},{"date":"2026-01-18","count":0,"level":0},{"date":"2026-01-19","count":0,"level":0},{"date":"2026-01-20","count":0,"level":0},{"date":"2026-01-21","count":0,"level":0},{"date":"2026-01-22","count":0,"level":0},{"date":"2026-01-23","count":0,"level":0},{"date":"2026-01-24","count":0,"level":0},{"date":"2026-01-25","count":0,"level":0},{"date":"2026-01-26","count":1,"level":1},{"date":"2026-01-27","count":0,"level":0},{"date":"2026-01-28","count":0,"level":0},{"date":"2026-01-29","count":0,"level":0},{"date":"2026-01-30","count":0,"level":0},{"date":"2026-01-31","count":0,"level":0},{"date":"2026-02-01","count":0,"level":0},{"date":"2026-02-02","count":0,"level":0},{"date":"2026-02-03","count":3,"level":2},{"date":"2026-02-04","count":0,"level":0},{"date":"2026-02-05","count":0,"level":0},{"date":"2026-02-06","count":0,"level":0},{"date":"2026-02-07","count":0,"level":0},{"date":"2026-02-08","count":0,"level":0},{"date":"2026-02-09","count":0,"level":0},{"date":"2026-02-10","count":0,"level":0},{"date":"2026-02-11","count":0,"level":0},{"date":"2026-02-12","count":0,"level":0},{"date":"2026-02-13","count":0,"level":0},{"date":"2026-02-14","count":0,"level":0},{"date":"2026-02-15","count":0,"level":0},{"date":"2026-02-16","count":0,"level":0},{"date":"2026-02-17","count":0,"level":0},{"date":"2026-02-18","count":0,"level":0},{"date":"2026-02-19","count":0,"level":0},{"date":"2026-02-20","count":0,"level":0},{"date":"2026-02-21","count":0,"level":0},{"date":"2026-02-22","count":0,"level":0},{"date":"2026-02-23","count":0,"level":0},{"date":"2026-02-24","count":0,"level":0},{"date":"2026-02-25","count":0,"level":0},{"date":"2026-02-26","count":0,"level":0},{"date":"2026-02-27","count":0,"level":0},{"date":"2026-02-28","count":0,"level":0},{"date":"2026-03-01","count":0,"level":0},{"date":"2026-03-02","count":0,"level":0},{"date":"2026-03-03","count":0,"level":0},{"date":"2026-03-04","count":0,"level":0},{"date":"2026-03-05","count":0,"level":0},{"date":"2026-03-06","count":0,"level":0},{"date":"2026-03-07","count":0,"level":0},{"date":"2026-03-08","count":0,"level":0},{"date":"2026-03-09","count":0,"level":0},{"date":"2026-03-10","count":0,"level":0},{"date":"2026-03-11","count":0,"level":0},{"date":"2026-03-12","count":0,"level":0},{"date":"2026-03-13","count":0,"level":0},{"date":"2026-03-14","count":0,"level":0},{"date":"2026-03-15","count":0,"level":0},{"date":"2026-03-16","count":0,"level":0},{"date":"2026-03-17","count":0,"level":0},{"date":"2026-03-18","count":0,"level":0},{"date":"2026-03-19","count":0,"level":0},{"date":"2026-03-20","count":0,"level":0},{"date":"2026-03-21","count":0,"level":0},{"date":"2026-03-22","count":0,"level":0},{"date":"2026-03-23","count":0,"level":0},{"date":"2026-03-24","count":0,"level":0},{"date":"2026-03-25","count":0,"level":0},{"date":"2026-03-26","count":0,"level":0},{"date":"2026-03-27","count":0,"level":0},{"date":"2026-03-28","count":0,"level":0},{"date":"2026-03-29","count":1,"level":1},{"date":"2026-03-30","count":0,"level":0},{"date":"2026-03-31","count":0,"level":0},{"date":"2026-04-01","count":0,"level":0},{"date":"2026-04-02","count":0,"level":0},{"date":"2026-04-03","count":0,"level":0},{"date":"2026-04-04","count":0,"level":0},{"date":"2026-04-05","count":0,"level":0},{"date":"2026-04-06","count":0,"level":0},{"date":"2026-04-07","count":0,"level":0},{"date":"2026-04-08","count":0,"level":0},{"date":"2026-04-09","count":0,"level":0},{"date":"2026-04-10","count":0,"level":0},{"date":"2026-04-11","count":0,"level":0},{"date":"2026-04-12","count":0,"level":0},{"date":"2026-04-13","count":0,"level":0},{"date":"2026-04-14","count":0,"level":0},{"date":"2026-04-15","count":0,"level":0},{"date":"2026-04-16","count":0,"level":0},{"date":"2026-04-17","count":0,"level":0},{"date":"2026-04-18","count":0,"level":0},{"date":"2026-04-19","count":0,"level":0},{"date":"2026-04-20","count":0,"level":0},{"date":"2026-04-21","count":0,"level":0},{"date":"2026-04-22","count":0,"level":0},{"date":"2026-04-23","count":0,"level":0},{"date":"2026-04-24","count":0,"level":0},{"date":"2026-04-25","count":0,"level":0},{"date":"2026-04-26","count":0,"level":0},{"date":"2026-04-27","count":0,"level":0},{"date":"2026-04-28","count":0,"level":0},{"date":"2026-04-29","count":0,"level":0},{"date":"2026-04-30","count":0,"level":0},{"date":"2026-05-01","count":0,"level":0},{"date":"2026-05-02","count":0,"level":0},{"date":"2026-05-03","count":0,"level":0},{"date":"2026-05-04","count":0,"level":0},{"date":"2026-05-05","count":0,"level":0},{"date":"2026-05-06","count":0,"level":0},{"date":"2026-05-07","count":0,"level":0},{"date":"2026-05-08","count":0,"level":0},{"date":"2026-05-09","count":0,"level":0},{"date":"2026-05-10","count":0,"level":0},{"date":"2026-05-11","count":0,"level":0},{"date":"2026-05-12","count":0,"level":0},{"date":"2026-05-13","count":0,"level":0},{"date":"2026-05-14","count":0,"level":0},{"date":"2026-05-15","count":0,"level":0},{"date":"2026-05-16","count":0,"level":0},{"date":"2026-05-17","count":1,"level":1},{"date":"2026-05-18","count":0,"level":0},{"date":"2026-05-19","count":0,"level":0},{"date":"2026-05-20","count":0,"level":0},{"date":"2026-05-21","count":0,"level":0},{"date":"2026-05-22","count":0,"level":0},{"date":"2026-05-23","count":0,"level":0},{"date":"2026-05-24","count":0,"level":0},{"date":"2026-05-25","count":0,"level":0},{"date":"2026-05-26","count":0,"level":0},{"date":"2026-05-27","count":0,"level":0},{"date":"2026-05-28","count":0,"level":0},{"date":"2026-05-29","count":0,"level":0},{"date":"2026-05-30","count":0,"level":0},{"date":"2026-05-31","count":0,"level":0},{"date":"2026-06-01","count":0,"level":0},{"date":"2026-06-02","count":0,"level":0},{"date":"2026-06-03","count":1,"level":1},{"date":"2026-06-04","count":0,"level":0},{"date":"2026-06-05","count":0,"level":0},{"date":"2026-06-06","count":0,"level":0},{"date":"2026-06-07","count":0,"level":0},{"date":"2026-06-08","count":0,"level":0},{"date":"2026-06-09","count":0,"level":0},{"date":"2026-06-10","count":0,"level":0},{"date":"2026-06-11","count":0,"level":0},{"date":"2026-06-12","count":0,"level":0},{"date":"2026-06-13","count":0,"level":0},{"date":"2026-06-14","count":0,"level":0},{"date":"2026-06-15","count":0,"level":0},{"date":"2026-06-16","count":0,"level":0},{"date":"2026-06-17","count":0,"level":0},{"date":"2026-06-18","count":0,"level":0},{"date":"2026-06-19","count":0,"level":0},{"date":"2026-06-20","count":0,"level":0},{"date":"2026-06-21","count":0,"level":0},{"date":"2026-06-22","count":0,"level":0},{"date":"2026-06-23","count":0,"level":0},{"date":"2026-06-24","count":0,"level":0},{"date":"2026-06-25","count":0,"level":0},{"date":"2026-06-26","count":0,"level":0},{"date":"2026-06-27","count":0,"level":0},{"date":"2026-06-28","count":0,"level":0},{"date":"2026-06-29","count":0,"level":0},{"date":"2026-06-30","count":0,"level":0},{"date":"2026-07-01","count":8,"level":4},{"date":"2026-07-02","count":0,"level":0},{"date":"2026-07-03","count":0,"level":0},{"date":"2026-07-04","count":0,"level":0},{"date":"2026-07-05","count":0,"level":0},{"date":"2026-07-06","count":0,"level":0},{"date":"2026-07-07","count":0,"level":0},{"date":"2026-07-08","count":0,"level":0},{"date":"2026-07-09","count":0,"level":0},{"date":"2026-07-10","count":0,"level":0},{"date":"2026-07-11","count":0,"level":0},{"date":"2026-07-12","count":0,"level":0},{"date":"2026-07-13","count":0,"level":0},{"date":"2026-07-14","count":0,"level":0},{"date":"2026-07-15","count":0,"level":0},{"date":"2026-07-16","count":0,"level":0},{"date":"2026-07-17","count":0,"level":0},{"date":"2026-07-18","count":0,"level":0},{"date":"2026-07-19","count":0,"level":0},{"date":"2026-07-20","count":0,"level":0},{"date":"2026-07-21","count":0,"level":0},{"date":"2026-07-22","count":0,"level":0},{"date":"2026-07-23","count":0,"level":0},{"date":"2026-07-24","count":0,"level":0},{"date":"2026-07-25","count":0,"level":0},{"date":"2026-07-26","count":0,"level":0},{"date":"2026-07-27","count":0,"level":0},{"date":"2026-07-28","count":0,"level":0},{"date":"2026-07-29","count":0,"level":0},{"date":"2026-07-30","count":0,"level":0},{"date":"2026-07-31","count":0,"level":0},{"date":"2026-08-01","count":1,"level":1},{"date":"2026-08-02","count":0,"level":0},{"date":"2026-08-03","count":0,"level":0},{"date":"2026-08-04","count":0,"level":0},{"date":"2026-08-05","count":0,"level":0},{"date":"2026-08-06","count":0,"level":0},{"date":"2026-08-07","count":1,"level":1},{"date":"2026-08-08","count":0,"level":0},{"date":"2026-08-09","count":0,"level":0},{"date":"2026-08-10","count":0,"level":0},{"date":"2026-08-11","count":0,"level":0},{"date":"2026-08-12","count":0,"level":0},{"date":"2026-08-13","count":0,"level":0},{"date":"2026-08-14","count":0,"level":0},{"date":"2026-08-15","count":0,"level":0},{"date":"2026-08-16","count":0,"level":0},{"date":"2026-08-17","count":0,"level":0},{"date":"2026-08-18","count":0,"level":0},{"date":"2026-08-19","count":0,"level":0},{"date":"2026-08-20","count":0,"level":0},{"date":"2026-08-21","count":0,"level":0},{"date":"2026-08-22","count":0,"level":0},{"date":"2026-08-23","count":0,"level":0},{"date":"2026-08-24","count":0,"level":0},{"date":"2026-08-25","count":0,"level":0},{"date":"2026-08-26","count":0,"level":0},{"date":"2026-08-27","count":0,"level":0},{"date":"2026-08-28","count":0,"level":0},{"date":"2026-08-29","count":0,"level":0},{"date":"2026-08-30","count":0,"level":0},{"date":"2026-08-31","count":0,"level":0},{"date":"2026-09-01","count":0,"level":0},{"date":"2026-09-02","count":0,"level":0},{"date":"2026-09-03","count":0,"level":0},{"date":"2026-09-04","count":0,"level":0},{"date":"2026-09-05","count":0,"level":0},{"date":"2026-09-06","count":0,"level":0},{"date":"2026-09-07","count":0,"level":0},{"date":"2026-09-08","count":0,"level":0},{"date":"2026-09-09","count":0,"level":0},{"date":"2026-09-10","count":0,"level":0},{"date":"2026-09-11","count":0,"level":0},{"date":"2026-09-12","count":0,"level":0},{"date":"2026-09-13","count":0,"level":0},{"date":"2026-09-14","count":0,"level":0},{"date":"2026-09-15","count":0,"level":0},{"date":"2026-09-16","count":0,"level":0},{"date":"2026-09-17","count":0,"level":0},{"date":"2026-09-18","count":0,"level":0},{"date":"2026-09-19","count":0,"level":0},{"date":"2026-09-20","count":0,"level":0},{"date":"2026-09-21","count":0,"level":0},{"date":"2026-09-22","count":0,"level":0},{"date":"2026-09-23","count":0,"level":0},{"date":"2026-09-24","count":0,"level":0},{"date":"2026-09-25","count":0,"level":0},{"date":"2026-09-26","count":0,"level":0},{"date":"2026-09-27","count":0,"level":0},{"date":"2026-09-28","count":0,"level":0},{"date":"2026-09-29","count":0,"level":0},{"date":"2026-09-30","count":0,"level":0},{"date":"2026-10-01","count":0,"level":0},{"date":"2026-10-02","count":0,"level":0},{"date":"2026-10-03","count":0,"level":0},{"date":"2026-10-04","count":0,"level":0},{"date":"2026-10-05","count":0,"level":0},{"date":"2026-10-06","count":0,"level":0},{"date":"2026-10-07","count":0,"level":0},{"date":"2026-10-08","count":0,"level":0},{"date":"2026-10-09","count":0,"level":0},{"date":"2026-10-10","count":0,"level":0},{"date":"2026-10-11","count":0,"level":0},{"date":"2026-10-12","count":0,"level":0},{"date":"2026-10-13","count":0,"level":0},{"date":"2026-10-14","count":0,"level":0},{"date":"2026-10-15","count":0,"level":0},{"date":"2026-10-16","count":0,"level":0},{"date":"2026-10-17","count":0,"level":0},{"date":"2026-10-18","count":0,"level":0},{"date":"2026-10-19","count":0,"level":0},{"date":"2026-10-20","count":0,"level":0},{"date":"2026-10-21","count":0,"level":0},{"date":"2026-10-22","count":0,"level":0},{"date":"2026-10-23","count":0,"level":0},{"date":"2026-10-24","count":0,"level":0},{"date":"2026-10-25","count":0,"level":0},{"date":"2026-10-26","count":0,"level":0},{"date":"2026-10-27","count":0,"level":0},{"date":"2026-10-28","count":0,"level":0},{"date":"2026-10-29","count":0,"level":0},{"date":"2026-10-30","count":0,"level":0},{"date":"2026-10-31","count":0,"level":0},{"date":"2026-11-01","count":0,"level":0},{"date":"2026-11-02","count":0,"level":0},{"date":"2026-11-03","count":0,"level":0},{"date":"2026-11-04","count":0,"level":0},{"date":"2026-11-05","count":0,"level":0},{"date":"2026-11-06","count":0,"level":0},{"date":"2026-11-07","count":0,"level":0},{"date":"2026-11-08","count":0,"level":0},{"date":"2026-11-09","count":0,"level":0},{"date":"2026-11-10","count":0,"level":0},{"date":"2026-11-11","count":0,"level":0},{"date":"2026-11-12","count":0,"level":0},{"date":"2026-11-13","count":0,"level":0},{"date":"2026-11-14","count":0,"level":0},{"date":"2026-11-15","count":0,"level":0},{"date":"2026-11-16","count":0,"level":0},{"date":"2026-11-17","count":0,"level":0},{"date":"2026-11-18","count":0,"level":0},{"date":"2026-11-19","count":0,"level":0},{"date":"2026-11-20","count":0,"level":0},{"date":"2026-11-21","count":0,"level":0},{"date":"2026-11-22","count":0,"level":0},{"date":"2026-11-23","count":0,"level":0},{"date":"2026-11-24","count":0,"level":0},{"date":"2026-11-25","count":0,"level":0},{"date":"2026-11-26","count":0,"level":0},{"date":"2026-11-27","count":0,"level":0},{"date":"2026-11-28","count":0,"level":0},{"date":"2026-11-29","count":0,"level":0},{"date":"2026-11-30","count":0,"level":0},{"date":"2026-12-01","count":0,"level":0},{"date":"2026-12-02","count":0,"level":0},{"date":"2026-12-03","count":0,"level":0},{"date":"2026-12-04","count":0,"level":0},{"date":"2026-12-05","count":0,"level":0},{"date":"2026-12-06","count":0,"level":0},{"date":"2026-12-07","count":0,"level":0},{"date":"2026-12-08","count":0,"level":0},{"date":"2026-12-09","count":0,"level":0},{"date":"2026-12-10","count":0,"level":0},{"date":"2026-12-11","count":0,"level":0},{"date":"2026-12-12","count":0,"level":0},{"date":"2026-12-13","count":0,"level":0},{"date":"2026-12-14","count":0,"level":0},{"date":"2026-12-15","count":0,"level":0},{"date":"2026-12-16","count":0,"level":0},{"date":"2026-12-17","count":0,"level":0},{"date":"2026-12-18","count":0,"level":0},{"date":"2026-12-19","count":0,"level":0},{"date":"2026-12-20","count":0,"level":0},{"date":"2026-12-21","count":0,"level":0},{"date":"2026-12-22","count":0,"level":0},{"date":"2026-12-23","count":0,"level":0},{"date":"2026-12-24","count":0,"level":0},{"date":"2026-12-25","count":0,"level":0},{"date":"2026-12-26","count":0,"level":0},{"date":"2026-12-27","count":0,"level":0},{"date":"2026-12-28","count":0,"level":0},{"date":"2026-12-29","count":0,"level":0},{"date":"2026-12-30","count":0,"level":0},{"date":"2026-12-31","count":0,"level":0},{"date":"2025-08-01","count":0,"level":0},{"date":"2025-08-02","count":0,"level":0},{"date":"2025-08-03","count":0,"level":0},{"date":"2025-08-04","count":0,"level":0},{"date":"2025-08-05","count":0,"level":0},{"date":"2025-08-06","count":0,"level":0},{"date":"2025-08-07","count":0,"level":0},{"date":"2025-08-08","count":0,"level":0},{"date":"2025-08-09","count":0,"level":0},{"date":"2025-08-10","count":0,"level":0},{"date":"2025-08-11","count":0,"level":0},{"date":"2025-08-12","count":0,"level":0},{"date":"2025-08-13","count":0,"level":0},{"date":"2025-08-14","count":0,"level":0},{"date":"2025-08-15","count":0,"level":0},{"date":"2025-08-16","count":0,"level":0},{"date":"2025-08-17","count":0,"level":0},{"date":"2025-08-18","count":0,"level":0},{"date":"2025-08-19","count":0,"level":0},{"date":"2025-08-20","count":0,"level":0},{"date":"2025-08-21","count":0,"level":0},{"date":"2025-08-22","count":0,"level":0},{"date":"2025-08-23","count":0,"level":0},{"date":"2025-08-24","count":0,"level":0},{"date":"2025-08-25","count":0,"level":0},{"date":"2025-08-26","count":0,"level":0},{"date":"2025-08-27","count":0,"level":0},{"date":"2025-08-28","count":0,"level":0},{"date":"2025-08-29","count":0,"level":0},{"date":"2025-08-30","count":0,"level":0},{"date":"2025-08-31","count":0,"level":0},{"date":"2025-09-01","count":0,"level":0},{"date":"2025-09-02","count":0,"level":0},{"date":"2025-09-03","count":0,"level":0},{"date":"2025-09-04","count":0,"level":0},{"date":"2025-09-05","count":0,"level":0},{"date":"2025-09-06","count":0,"level":0},{"date":"2025-09-07","count":0,"level":0},{"date":"2025-09-08","count":1,"level":4},{"date":"2025-09-09","count":0,"level":0},{"date":"2025-09-10","count":0,"level":0},{"date":"2025-09-11","count":0,"level":0},{"date":"2025-09-12","count":0,"level":0},{"date":"2025-09-13","count":0,"level":0},{"date":"2025-09-14","count":0,"level":0},{"date":"2025-09-15","count":0,"level":0},{"date":"2025-09-16","count":0,"level":0},{"date":"2025-09-17","count":0,"level":0},{"date":"2025-09-18","count":0,"level":0},{"date":"2025-09-19","count":0,"level":0},{"date":"2025-09-20","count":0,"level":0},{"date":"2025-09-21","count":0,"level":0},{"date":"2025-09-22","count":0,"level":0},{"date":"2025-09-23","count":0,"level":0},{"date":"2025-09-24","count":0,"level":0},{"date":"2025-09-25","count":0,"level":0},{"date":"2025-09-26","count":0,"level":0},{"date":"2025-09-27","count":0,"level":0},{"date":"2025-09-28","count":0,"level":0},{"date":"2025-09-29","count":0,"level":0},{"date":"2025-09-30","count":0,"level":0},{"date":"2025-10-01","count":0,"level":0},{"date":"2025-10-02","count":0,"level":0},{"date":"2025-10-03","count":0,"level":0},{"date":"2025-10-04","count":0,"level":0},{"date":"2025-10-05","count":0,"level":0},{"date":"2025-10-06","count":0,"level":0},{"date":"2025-10-07","count":0,"level":0},{"date":"2025-10-08","count":0,"level":0},{"date":"2025-10-09","count":0,"level":0},{"date":"2025-10-10","count":0,"level":0},{"date":"2025-10-11","count":0,"level":0},{"date":"2025-10-12","count":0,"level":0},{"date":"2025-10-13","count":0,"level":0},{"date":"2025-10-14","count":0,"level":0},{"date":"2025-10-15","count":0,"level":0},{"date":"2025-10-16","count":0,"level":0},{"date":"2025-10-17","count":0,"level":0},{"date":"2025-10-18","count":0,"level":0},{"date":"2025-10-19","count":0,"level":0},{"date":"2025-10-20","count":0,"level":0},{"date":"2025-10-21","count":0,"level":0},{"date":"2025-10-22","count":0,"level":0},{"date":"2025-10-23","count":0,"level":0},{"date":"2025-10-24","count":0,"level":0},{"date":"2025-10-25","count":0,"level":0},{"date":"2025-10-26","count":0,"level":0},{"date":"2025-10-27","count":0,"level":0},{"date":"2025-10-28","count":0,"level":0},{"date":"2025-10-29","count":0,"level":0},{"date":"2025-10-30","count":0,"level":0},{"date":"2025-10-31","count":0,"level":0},{"date":"2025-11-01","count":0,"level":0},{"date":"2025-11-02","count":0,"level":0},{"date":"2025-11-03","count":0,"level":0},{"date":"2025-11-04","count":0,"level":0},{"date":"2025-11-05","count":0,"level":0},{"date":"2025-11-06","count":0,"level":0},{"date":"2025-11-07","count":0,"level":0},{"date":"2025-11-08","count":0,"level":0},{"date":"2025-11-09","count":0,"level":0},{"date":"2025-11-10","count":0,"level":0},{"date":"2025-11-11","count":0,"level":0},{"date":"2025-11-12","count":0,"level":0},{"date":"2025-11-13","count":0,"level":0},{"date":"2025-11-14","count":0,"level":0},{"date":"2025-11-15","count":0,"level":0},{"date":"2025-11-16","count":0,"level":0},{"date":"2025-11-17","count":0,"level":0},{"date":"2025-11-18","count":0,"level":0},{"date":"2025-11-19","count":0,"level":0},{"date":"2025-11-20","count":0,"level":0},{"date":"2025-11-21","count":0,"level":0},{"date":"2025-11-22","count":0,"level":0},{"date":"2025-11-23","count":0,"level":0},{"date":"2025-11-24","count":0,"level":0},{"date":"2025-11-25","count":0,"level":0},{"date":"2025-11-26","count":0,"level":0},{"date":"2025-11-27","count":0,"level":0},{"date":"2025-11-28","count":0,"level":0},{"date":"2025-11-29","count":0,"level":0},{"date":"2025-11-30","count":0,"level":0},{"date":"2025-12-01","count":0,"level":0},{"date":"2025-12-02","count":0,"level":0},{"date":"2025-12-03","count":0,"level":0},{"date":"2025-12-04","count":0,"level":0},{"date":"2025-12-05","count":0,"level":0},{"date":"2025-12-06","count":0,"level":0},{"date":"2025-12-07","count":0,"level":0},{"date":"2025-12-08","count":0,"level":0},{"date":"2025-12-09","count":0,"level":0},{"date":"2025-12-10","count":0,"level":0},{"date":"2025-12-11","count":0,"level":0},{"date":"2025-12-12","count":0,"level":0},{"date":"2025-12-13","count":0,"level":0},{"date":"2025-12-14","count":0,"level":0},{"date":"2025-12-15","count":0,"level":0},{"date":"2025-12-16","count":0,"level":0},{"date":"2025-12-17","count":0,"level":0},{"date":"2025-12-18","count":0,"level":0},{"date":"2025-12-19","count":0,"level":0},{"date":"2025-12-20","count":0,"level":0},{"date":"2025-12-21","count":0,"level":0},{"date":"2025-12-22","count":0,"level":0},{"date":"2025-12-23","count":0,"level":0},{"date":"2025-12-24","count":0,"level":0},{"date":"2025-12-25","count":0,"level":0},{"date":"2025-12-26","count":0,"level":0},{"date":"2025-12-27","count":0,"level":0},{"date":"2025-12-28","count":0,"level":0},{"date":"2025-12-29","count":0,"level":0},{"date":"2025-12-30","count":0,"level":0},{"date":"2025-12-31","count":0,"level":0}];
+
+function renderHeatmap(){
+  const wrap=document.getElementById("heatmap");
+  if(!CONTRIB||!CONTRIB.length){ wrap.innerHTML='<p class="muted">贡献数据加载失败</p>'; return; }
+  // 找第一个周日作为起点
+  let firstIdx=0;
+  while(firstIdx<CONTRIB.length && new Date(CONTRIB[firstIdx].date+"T00:00:00").getDay()!==0) firstIdx++;
+  const cells=[];
+  for(let i=firstIdx;i<CONTRIB.length;i++){
+    const d=CONTRIB[i];
+    const dt=new Date(d.date+"T00:00:00");
+    const col=Math.floor((i-firstIdx)/7);
+    const row=dt.getDay();
+    cells.push({col,row,date:d.date,count:d.count,level:d.level});
+  }
+  // 按列优先（同列行0->6）顺序追加
+  cells.sort((a,b)=> a.col-b.col || a.row-b.row);
+  const frag=document.createDocumentFragment();
+  const lvlColor=["var(--l0)","var(--l1)","var(--l2)","var(--l3)","var(--l4)"];
+  cells.forEach(c=>{
+    const div=document.createElement("div");
+    div.className="cell";
+    div.style.background=lvlColor[c.level]||"var(--l0)";
+    div.title=`${c.date} · ${c.count} 次贡献`;
+    frag.appendChild(div);
+  });
+  wrap.appendChild(frag);
+}
+// renderHeatmap(); // 贡献足迹暂未启用，待补充
+</script>
+
+<script>
+/* ---------- 主题切换（明 / 暗，记忆选择） ---------- */
+const themeBtn=document.getElementById('themeBtn');
+function applyTheme(t){
+  if(t==='light'){document.documentElement.dataset.theme='light';themeBtn.textContent='☀️';}
+  else{document.documentElement.removeAttribute('data-theme');themeBtn.textContent='🌙';}
+}
+applyTheme(localStorage.getItem('theme')==='light'?'light':'dark');
+themeBtn.addEventListener('click',()=>{
+  const next=document.documentElement.dataset.theme==='light'?'dark':'light';
+  applyTheme(next);localStorage.setItem('theme',next);
+});
+
+/* ---------- 滚动渐入 ---------- */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.body.classList.add('js');
+const revEls=document.querySelectorAll('section, .hero, footer');
+if(reduce){revEls.forEach(el=>el.classList.add('in'));}
+else{
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  revEls.forEach(el=>{el.classList.add('reveal');io.observe(el);});
+}
+
+/* ---------- 实时时钟 + 动态问候 ---------- */
+const statusText=document.getElementById('statusText');
+function greet(h){if(h<5)return'夜深了';if(h<11)return'早上好';if(h<13)return'中午好';if(h<18)return'下午好';if(h<23)return'晚上好';return'夜深了';}
+function tickClock(){
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  statusText.textContent=`${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())} · ${greet(d.getHours())} 👋`;
+}
+tickClock();setInterval(tickClock,1000);
+
+/* ---------- 技能标签点击聚焦 ---------- */
+document.querySelectorAll('.skills .chip').forEach(c=>{
+  c.addEventListener('click',()=>c.classList.toggle('on'));
+});
+
+/* ---------- 鼠标粒子拖尾 ---------- */
+if(!reduce){
+  const cv=document.getElementById('trail'),ctx=cv.getContext('2d');
+  let W,H,pts=[];
+  function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+  rs();addEventListener('resize',rs);
+  addEventListener('mousemove',e=>{
+    pts.push({x:e.clientX,y:e.clientY,a:1});
+    if(pts.length>18)pts.shift();
+  });
+  (function loop(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of pts){
+      p.a-=0.04;if(p.a<=0)continue;
+      ctx.beginPath();ctx.arc(p.x,p.y,2.4,0,Math.PI*2);
+      ctx.fillStyle=`rgba(88,166,255,${p.a*0.5})`;ctx.fill();
+    }
+    pts=pts.filter(p=>p.a>0);
+    requestAnimationFrame(loop);
+  })();
+}
+</script>
+</body>
+</html>
